@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>дело № 02.05</title>
+  <title>02.05 // побочка</title>
   <style>
     :root {
-      --black: #0d0d0d;
-      --charcoal: #161616;
-      --red: #c1121f;
-      --red-dark: #7a0b13;
-      --cream: #ede4cf;
-      --yellow: #f1c40f;
-      --paper: #f7f5ef;
-      --ink: #1a1a1a;
+      --void: #07030d;
+      --deep: #140a22;
+      --toxic: #b6ff00;
+      --blood: #ff1e3c;
+      --violet: #7a2bff;
+      --pink: #ff2ec4;
+      --paper: #e8e6e0;
+      --ink: #0a0a0a;
     }
 
     * {
@@ -24,16 +24,15 @@
       margin: 0;
       min-height: 100vh;
       padding: 0 16px 90px;
-      color: var(--cream);
+      color: var(--paper);
       font-family: "Courier New", "Courier", monospace;
       text-align: center;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 12% 8%, rgba(193, 18, 31, .28) 0 4%, transparent 9%),
-        radial-gradient(circle at 88% 18%, rgba(193, 18, 31, .2) 0 3%, transparent 8%),
-        radial-gradient(circle at 25% 62%, rgba(193, 18, 31, .18) 0 3%, transparent 7%),
-        radial-gradient(circle at 75% 82%, rgba(193, 18, 31, .25) 0 4%, transparent 9%),
-        linear-gradient(160deg, #0d0d0d, #161616 60%, #0d0d0d);
+        radial-gradient(circle at 18% 12%, rgba(182, 255, 0, .18), transparent 30%),
+        radial-gradient(circle at 82% 25%, rgba(255, 30, 60, .22), transparent 32%),
+        radial-gradient(circle at 25% 80%, rgba(122, 43, 255, .3), transparent 38%),
+        linear-gradient(170deg, #07030d, #140a22 55%, #07030d);
       position: relative;
     }
 
@@ -44,59 +43,58 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(circle at 18% 22%, rgba(193, 18, 31, .75) 0 2px, transparent 3px),
-        radial-gradient(circle at 72% 34%, rgba(193, 18, 31, .65) 0 3px, transparent 4px),
-        radial-gradient(circle at 38% 78%, rgba(193, 18, 31, .6) 0 2px, transparent 3px),
-        radial-gradient(circle at 86% 72%, rgba(193, 18, 31, .7) 0 3px, transparent 4px);
-      background-size: 240px 240px;
-      opacity: .5;
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, .04) 0 1px,
+          transparent 1px 4px
+        );
+      mix-blend-mode: overlay;
     }
 
     body::after {
       content: "";
       position: fixed;
-      inset: 0;
+      inset: -20%;
       z-index: 0;
       pointer-events: none;
-      background-image:
-        repeating-linear-gradient(
-          to bottom,
-          rgba(255, 255, 255, .03) 0 1px,
-          transparent 1px 4px
-        );
-      opacity: .6;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: .13;
+      mix-blend-mode: overlay;
+      animation: glitch-noise .8s steps(4) infinite;
     }
 
-    .tape {
+    @keyframes glitch-noise {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2%, 1%); }
+      50% { transform: translate(2%, -2%); }
+      75% { transform: translate(-1%, -1%); }
+      100% { transform: translate(2%, 1%); }
+    }
+
+    .warning {
       position: relative;
       z-index: 2;
       margin: 0 -16px;
-      padding: 10px 0;
-      background: var(--yellow);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      border-top: 3px solid var(--black);
-      border-bottom: 3px solid var(--black);
+      padding: 9px 0;
       overflow: hidden;
       white-space: nowrap;
+      background: var(--toxic);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--ink);
     }
 
-    .tape-inner {
+    .warning-inner {
       display: inline-block;
-      animation: tape 24s linear infinite;
+      animation: warning 20s linear infinite;
     }
 
-    @keyframes tape {
-      from {
-        transform: translateX(0);
-      }
-
-      to {
-        transform: translateX(-50%);
-      }
+    @keyframes warning {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
     }
 
     .page {
@@ -104,33 +102,61 @@
       z-index: 2;
     }
 
-    .case-label {
+    .dose-tag {
       display: inline-block;
       margin-top: 28px;
-      padding: 9px 16px;
-      font-size: 11px;
+      padding: 8px 15px;
+      font-size: 10px;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: var(--cream);
-      background: rgba(13, 13, 13, .8);
-      border: 2px solid var(--red);
-      box-shadow: 0 0 16px rgba(193, 18, 31, .55);
+      color: var(--toxic);
+      background: rgba(7, 3, 13, .8);
+      border: 2px solid var(--toxic);
+      box-shadow: 0 0 16px rgba(182, 255, 0, .55);
       transform: rotate(-2deg);
     }
 
     h1 {
-      margin: 18px 0 8px;
+      margin: 16px 0 8px;
       font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
-      font-size: 58px;
-      line-height: .9;
+      font-size: 62px;
+      line-height: .85;
       font-weight: 900;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--cream);
+      color: var(--paper);
       text-shadow:
-        3px 3px 0 var(--red),
-        6px 6px 0 rgba(193, 18, 31, .45);
+        4px 0 0 var(--blood),
+        -4px 0 0 var(--toxic),
+        0 0 22px rgba(255, 46, 196, .65);
+      animation: glitch-text 3.5s infinite;
       transform: rotate(-2deg);
+    }
+
+    @keyframes glitch-text {
+      0%, 88%, 100% {
+        transform: rotate(-2deg) translate(0, 0);
+        text-shadow:
+          4px 0 0 var(--blood),
+          -4px 0 0 var(--toxic),
+          0 0 22px rgba(255, 46, 196, .65);
+      }
+
+      90% {
+        transform: rotate(-2deg) translate(-3px, 1px);
+        text-shadow:
+          -6px 0 0 var(--toxic),
+          6px 0 0 var(--blood),
+          0 0 26px rgba(255, 46, 196, .9);
+      }
+
+      93% {
+        transform: rotate(-2deg) translate(3px, -1px);
+        text-shadow:
+          6px 0 0 var(--toxic),
+          -6px 0 0 var(--blood),
+          0 0 26px rgba(255, 46, 196, .9);
+      }
     }
 
     h2 {
@@ -138,14 +164,14 @@
       margin: 14px 0 8px;
       padding: 9px 16px;
       font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 900;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--black);
-      background: var(--yellow);
-      border: 3px solid var(--black);
-      box-shadow: 5px 5px 0 var(--red);
+      color: var(--ink);
+      background: var(--toxic);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--blood);
       transform: rotate(-1.5deg);
     }
 
@@ -154,7 +180,7 @@
       margin: 0 auto;
       font-size: 15px;
       line-height: 1.55;
-      color: var(--cream);
+      color: var(--paper);
     }
 
     .italic {
@@ -170,8 +196,8 @@
       font-size: 11px;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: var(--red);
-      text-shadow: 0 0 10px rgba(193, 18, 31, .7);
+      color: var(--blood);
+      text-shadow: 0 0 10px rgba(255, 30, 60, .8);
     }
 
     .section {
@@ -196,77 +222,89 @@
     .next-button {
       display: inline-block;
       margin-top: 26px;
-      padding: 16px 32px;
+      padding: 16px 30px;
       font-family: inherit;
       font-size: 15px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--cream);
-      background: rgba(13, 13, 13, .85);
-      border: 2px solid var(--red);
-      box-shadow:
-        0 0 16px rgba(193, 18, 31, .55),
-        inset 0 0 14px rgba(193, 18, 31, .18);
+      color: var(--ink);
+      background: var(--toxic);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--blood);
       cursor: pointer;
       transition: transform .15s ease, box-shadow .15s ease;
     }
 
-    .next-button:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        0 0 24px rgba(193, 18, 31, .85),
-        inset 0 0 18px rgba(193, 18, 31, .3);
-    }
-
     .next-button:active {
-      transform: translateY(2px);
-      box-shadow: 0 0 8px rgba(193, 18, 31, .6);
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--blood);
     }
 
-    .next-button.yellow {
-      color: var(--black);
-      background: var(--yellow);
-      border-color: var(--black);
-      box-shadow: 5px 5px 0 var(--red);
+    .next-button.alt {
+      color: var(--paper);
+      background: var(--violet);
+      border-color: var(--toxic);
+      box-shadow: 6px 6px 0 var(--pink);
     }
 
-    .case-card {
+    .lab-card {
       position: relative;
       max-width: 370px;
       margin: 28px auto 0;
       padding: 30px 18px 32px;
-      background: var(--paper);
-      color: var(--ink);
-      border: 2px solid var(--black);
-      box-shadow: 8px 8px 0 rgba(193, 18, 31, .65);
-      transform: rotate(-.6deg);
+      background: rgba(20, 10, 34, .8);
+      border: 2px solid var(--toxic);
+      box-shadow:
+        0 0 20px rgba(182, 255, 0, .3),
+        inset 0 0 24px rgba(182, 255, 0, .08);
+      backdrop-filter: blur(6px);
+      transform: rotate(-.5deg);
     }
 
-    .case-card::before {
-      content: "";
+    .biohazard {
       position: absolute;
-      top: -14px;
+      top: -20px;
       left: 50%;
-      width: 120px;
-      height: 26px;
-      transform: translateX(-50%) rotate(-3deg);
-      background: rgba(241, 196, 15, .75);
-      border-left: 1px dashed rgba(0, 0, 0, .3);
-      border-right: 1px dashed rgba(0, 0, 0, .3);
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      color: var(--blood);
+      background: var(--ink);
+      border: 3px solid var(--blood);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 0 18px rgba(255, 30, 60, .7);
     }
 
-    .stamp {
-      position: absolute;
-      top: 14px;
-      right: 12px;
-      padding: 6px 10px;
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--red);
-      border: 3px double var(--red);
-      transform: rotate(9deg);
-      opacity: .85;
+    .pills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      width: 34px;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink) 50%, var(--toxic) 50%);
+      border: 2px solid var(--ink);
+      box-shadow: 0 0 14px rgba(255, 46, 196, .55);
+      transform: rotate(-8deg);
+    }
+
+    .pill:nth-child(2) {
+      background: linear-gradient(90deg, var(--toxic) 50%, var(--violet) 50%);
+      transform: rotate(6deg);
+    }
+
+    .pill:nth-child(3) {
+      background: linear-gradient(90deg, var(--blood) 50%, var(--paper) 50%);
+      transform: rotate(-4deg);
     }
 
     .photos {
@@ -282,21 +320,25 @@
       aspect-ratio: 3 / 4;
       margin: 0 auto;
       overflow: hidden;
-      border: 8px solid var(--cream);
-      background: var(--black);
-      box-shadow: 8px 8px 0 rgba(193, 18, 31, .55);
-    }
-
-    .photo-wrap:nth-child(1) {
-      transform: rotate(-2deg);
+      border: 3px solid var(--toxic);
+      box-shadow:
+        0 0 18px rgba(182, 255, 0, .4),
+        inset 0 0 18px rgba(182, 255, 0, .1);
+      background: var(--ink);
     }
 
     .photo-wrap:nth-child(2) {
-      transform: rotate(1.5deg);
+      border-color: var(--blood);
+      box-shadow:
+        0 0 18px rgba(255, 30, 60, .45),
+        inset 0 0 18px rgba(255, 30, 60, .1);
     }
 
     .photo-wrap:nth-child(3) {
-      transform: rotate(-1deg);
+      border-color: var(--violet);
+      box-shadow:
+        0 0 18px rgba(122, 43, 255, .5),
+        inset 0 0 18px rgba(122, 43, 255, .12);
     }
 
     .photo {
@@ -305,7 +347,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: grayscale(1) contrast(1.1);
       display: block;
     }
 
@@ -318,9 +359,9 @@
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--cream);
-      background: rgba(13, 13, 13, .85);
-      border: 1px solid var(--red);
+      color: var(--ink);
+      background: var(--toxic);
+      border: 2px solid var(--ink);
     }
 
     .scratch {
@@ -368,18 +409,6 @@
       transform: rotate(-.6deg);
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      width: 90px;
-      height: 22px;
-      transform: translateX(-50%) rotate(-3deg);
-      background: rgba(241, 196, 15, .75);
-      z-index: 2;
-    }
-
     .card-inner {
       position: relative;
       width: 100%;
@@ -400,24 +429,34 @@
       align-items: center;
       justify-content: center;
       padding: 26px;
-      background: var(--paper);
-      color: var(--ink);
-      border: 2px solid var(--black);
-      box-shadow: 6px 6px 0 rgba(193, 18, 31, .55);
+      border: 3px solid var(--toxic);
+      background: rgba(7, 3, 13, .85);
+      color: var(--toxic);
       font-size: 15px;
       line-height: 1.45;
       backface-visibility: hidden;
+      box-shadow:
+        0 0 18px rgba(182, 255, 0, .35),
+        inset 0 0 18px rgba(182, 255, 0, .1);
+      text-shadow: 0 0 10px rgba(182, 255, 0, .7);
     }
 
     .card-front {
-      font-size: 12px;
-      letter-spacing: 3px;
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 4px;
       text-transform: uppercase;
     }
 
     .card-back {
       transform: rotateY(180deg);
-      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
+      color: var(--pink);
+      border-color: var(--pink);
+      box-shadow:
+        0 0 18px rgba(255, 46, 196, .4),
+        inset 0 0 18px rgba(255, 46, 196, .12);
+      text-shadow: 0 0 10px rgba(255, 46, 196, .7);
       font-style: italic;
     }
 
@@ -425,19 +464,22 @@
       max-width: 360px;
       margin: 26px auto 0;
       padding: 26px 18px 30px;
-      background: var(--paper);
-      color: var(--ink);
-      border: 2px solid var(--black);
-      box-shadow: 8px 8px 0 rgba(193, 18, 31, .6);
+      background: rgba(20, 10, 34, .85);
+      border: 2px solid var(--blood);
+      box-shadow:
+        0 0 20px rgba(255, 30, 60, .35),
+        inset 0 0 24px rgba(255, 30, 60, .1);
+      backdrop-filter: blur(6px);
       transform: rotate(-.7deg);
     }
 
     .radio-screen {
       padding: 22px 12px;
-      color: var(--red);
-      background: var(--black);
-      border: 3px solid var(--red);
-      box-shadow: inset 0 0 18px rgba(193, 18, 31, .6);
+      background: rgba(7, 3, 13, .9);
+      border: 2px solid var(--toxic);
+      box-shadow:
+        inset 0 0 20px rgba(182, 255, 0, .45),
+        0 0 16px rgba(182, 255, 0, .35);
       animation: radio-flicker 2.4s infinite;
     }
 
@@ -446,7 +488,8 @@
       font-size: 48px;
       font-weight: 900;
       letter-spacing: 5px;
-      text-shadow: 0 0 14px var(--red);
+      color: var(--toxic);
+      text-shadow: 0 0 16px var(--toxic);
       animation: radio-shake .18s steps(2) infinite;
     }
 
@@ -455,13 +498,16 @@
       width: 130px;
       height: 130px;
       margin: 28px auto 0;
-      border: 3px solid var(--black);
+      border: 3px solid var(--blood);
       border-radius: 50%;
       background:
         repeating-conic-gradient(
-          var(--red) 0 8deg,
-          var(--black) 8deg 16deg
+          var(--blood) 0 8deg,
+          rgba(7, 3, 13, .9) 8deg 16deg
         );
+      box-shadow:
+        0 0 18px rgba(255, 30, 60, .6),
+        inset 0 0 18px rgba(255, 30, 60, .2);
       cursor: grab;
       touch-action: none;
       user-select: none;
@@ -474,9 +520,10 @@
     .radio-knob-inner {
       position: absolute;
       inset: 20px;
-      border: 3px solid var(--black);
+      border: 3px solid var(--toxic);
       border-radius: 50%;
-      background: var(--cream);
+      background: rgba(7, 3, 13, .9);
+      box-shadow: inset 0 0 14px rgba(182, 255, 0, .4);
       transition: transform .08s linear;
     }
 
@@ -484,10 +531,11 @@
       position: absolute;
       top: 6px;
       left: 50%;
-      width: 4px;
+      width: 3px;
       height: 24px;
-      margin-left: -2px;
-      background: var(--red);
+      margin-left: -1.5px;
+      background: var(--toxic);
+      box-shadow: 0 0 10px var(--toxic);
     }
 
     .radio-scale {
@@ -496,17 +544,18 @@
       letter-spacing: 3px;
       display: flex;
       justify-content: space-between;
-      color: var(--ink);
+      color: var(--toxic);
+      opacity: .8;
     }
 
     .radio-story {
       max-width: 360px;
       margin: 22px auto 0;
       padding: 20px;
-      color: var(--ink);
-      background: var(--paper);
-      border: 1px dashed var(--red);
-      box-shadow: 5px 5px 0 rgba(193, 18, 31, .45);
+      color: var(--paper);
+      background: rgba(7, 3, 13, .85);
+      border: 1px dashed var(--blood);
+      box-shadow: 0 0 16px rgba(255, 30, 60, .3);
       font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
       font-style: italic;
       font-size: 16px;
@@ -522,10 +571,10 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--cream);
-      background: rgba(13, 13, 13, .85);
-      border: 2px solid var(--red);
-      box-shadow: 0 0 12px rgba(193, 18, 31, .5);
+      color: var(--ink);
+      background: var(--toxic);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--blood);
     }
 
     .game-board {
@@ -548,26 +597,36 @@
       font-family: inherit;
       font-size: 13px;
       line-height: 1.35;
-      color: var(--cream);
-      background: rgba(13, 13, 13, .85);
-      border: 2px solid var(--red);
-      box-shadow: 4px 4px 0 rgba(193, 18, 31, .4);
+      color: var(--toxic);
+      background: rgba(7, 3, 13, .85);
+      border: 2px solid var(--toxic);
+      box-shadow:
+        0 0 12px rgba(182, 255, 0, .4),
+        inset 0 0 12px rgba(182, 255, 0, .1);
       cursor: pointer;
       transition: transform .15s ease, box-shadow .15s ease;
     }
 
+    .game-button.left {
+      color: var(--pink);
+      border-color: var(--pink);
+      box-shadow:
+        0 0 12px rgba(255, 46, 196, .4),
+        inset 0 0 12px rgba(255, 46, 196, .1);
+    }
+
     .game-button.selected {
-      transform: scale(1.03) rotate(-1deg);
-      color: var(--black);
-      background: var(--yellow);
-      border-color: var(--black);
-      box-shadow: 4px 4px 0 var(--red);
+      transform: scale(1.03);
+      color: var(--ink);
+      background: var(--toxic);
+      border-color: var(--ink);
+      box-shadow: 4px 4px 0 var(--blood);
     }
 
     .game-button.matched {
-      color: var(--cream);
-      background: var(--red);
-      border-color: var(--red);
+      color: var(--ink);
+      background: var(--blood);
+      border-color: var(--ink);
       box-shadow: none;
       pointer-events: none;
     }
@@ -584,18 +643,18 @@
       width: 270px;
       height: 270px;
       margin: 0 auto;
-      border: 3px solid var(--cream);
+      border: 3px solid var(--toxic);
       border-radius: 50%;
       background:
-        radial-gradient(circle at 35% 30%, rgba(237, 228, 207, .18) 0 8%, transparent 25%),
+        radial-gradient(circle at 35% 30%, rgba(182, 255, 0, .3) 0 8%, transparent 25%),
         repeating-radial-gradient(
           circle at center,
-          #0d0d0d 0 5px,
-          #1a1a1a 5px 6px
+          rgba(7, 3, 13, .95) 0 5px,
+          rgba(122, 43, 255, .35) 5px 6px
         );
       box-shadow:
-        0 0 22px rgba(193, 18, 31, .55),
-        10px 10px 0 rgba(193, 18, 31, .45);
+        0 0 24px rgba(182, 255, 0, .45),
+        0 0 60px rgba(255, 30, 60, .3);
       animation: vinyl-spin 7s linear infinite;
       animation-play-state: paused;
     }
@@ -614,18 +673,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--cream);
-      border: 3px solid var(--black);
+      background: var(--blood);
+      border: 3px solid var(--ink);
       border-radius: 50%;
+      box-shadow: 0 0 18px rgba(255, 30, 60, .7);
     }
 
     .vinyl-heart {
       width: 34px;
       height: 34px;
-      fill: var(--red);
-      stroke: var(--black);
+      fill: var(--toxic);
+      stroke: var(--ink);
       stroke-width: 1.5;
       display: block;
+      filter: drop-shadow(0 0 8px var(--toxic));
     }
 
     .vinyl-needle {
@@ -644,7 +705,8 @@
       right: 28px;
       width: 7px;
       height: 165px;
-      background: var(--cream);
+      background: var(--toxic);
+      box-shadow: 0 0 14px rgba(182, 255, 0, .8);
       transform-origin: top center;
       transform: rotate(-28deg);
       transition: transform .9s ease;
@@ -660,9 +722,10 @@
       left: -5px;
       width: 16px;
       height: 16px;
-      background: var(--red);
-      border: 2px solid var(--cream);
+      background: var(--blood);
+      border: 2px solid var(--toxic);
       border-radius: 50%;
+      box-shadow: 0 0 14px var(--blood);
     }
 
     .eq {
@@ -677,7 +740,8 @@
     .eq span {
       width: 9px;
       height: 100%;
-      background: linear-gradient(to top, var(--red), var(--yellow));
+      background: linear-gradient(to top, var(--blood), var(--toxic));
+      box-shadow: 0 0 10px rgba(182, 255, 0, .6);
       transform-origin: bottom;
       transform: scaleY(.15);
       animation: eq .9s ease-in-out infinite;
@@ -704,10 +768,10 @@
       font-style: italic;
       font-size: 17px;
       line-height: 1.6;
-      color: var(--ink);
-      background: var(--paper);
-      border: 1px dashed var(--red);
-      box-shadow: 5px 5px 0 rgba(193, 18, 31, .45);
+      color: var(--paper);
+      background: rgba(7, 3, 13, .85);
+      border: 1px dashed var(--toxic);
+      box-shadow: 0 0 16px rgba(182, 255, 0, .3);
     }
 
     .vinyl-line {
@@ -725,11 +789,12 @@
       position: relative;
       max-width: 380px;
       margin: 28px auto 0;
-      padding: 38px 22px 32px;
-      background: var(--paper);
-      color: var(--ink);
-      border: 2px solid var(--black);
-      box-shadow: 10px 10px 0 rgba(193, 18, 31, .55);
+      padding: 40px 22px 32px;
+      background: rgba(20, 10, 34, .85);
+      border: 2px solid var(--blood);
+      box-shadow:
+        0 0 22px rgba(255, 30, 60, .4),
+        inset 0 0 24px rgba(255, 30, 60, .12);
       transform: rotate(-1deg);
     }
 
@@ -742,10 +807,10 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       text-decoration: none;
-      color: var(--cream);
-      background: var(--red);
-      border: 2px solid var(--black);
-      box-shadow: 5px 5px 0 var(--black);
+      color: var(--ink);
+      background: var(--toxic);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--blood);
     }
 
     .note {
@@ -753,8 +818,8 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--ink);
-      opacity: .75;
+      color: var(--toxic);
+      opacity: .8;
     }
 
     @keyframes eq {
@@ -831,16 +896,16 @@
   </style>
 </head>
 <body>
-  <div class="tape">
-    <div class="tape-inner">
-      дело № 02.05 ★ вещественное доказательство ★ не вскрывать ★ дело № 02.05 ★ вещественное доказательство ★ не вскрывать ★ дело № 02.05 ★ вещественное доказательство ★ не вскрывать ★&nbsp;
+  <div class="warning">
+    <div class="warning-inner">
+      ⚠ 02.05.2026 ⚠ побочка обнаружена ⚠ сердцебиение усилено ⚠ 02.05.2026 ⚠ побочка обнаружена ⚠ сердцебиение усилено ⚠ 02.05.2026 ⚠ побочка обнаружена ⚠ сердцебиение усилено ⚠&nbsp;
     </div>
   </div>
 
   <div class="page">
     <section class="section visible start">
-      <div class="case-label">
-        личное дело · статус: открыто
+      <div class="dose-tag">
+        доза № 01 · не смешивать с чувствами
       </div>
 
       <h1>
@@ -853,67 +918,71 @@
       </p>
 
       <button class="next-button" onclick="openPhotos()">
-        открыть дело
+        принять дозу
       </button>
     </section>
 
     <section id="photos" class="section hidden">
-      <span class="section-number">01 / улики</span>
+      <span class="section-number">01 / образцы</span>
       <h2>смотри, что у меня есть</h2>
 
-      <div class="case-card">
-        <div class="stamp">
-          улика
-        </div>
+      <div class="lab-card">
+        <div class="biohazard">☣</div>
 
         <div class="photos">
           <div class="photo-wrap">
             <img class="photo" src="photo1.jpg" alt="">
-            <div class="photo-caption">экспонат 01</div>
+            <div class="photo-caption">образец 01</div>
             <canvas class="scratch"></canvas>
           </div>
 
           <div class="photo-wrap">
             <img class="photo" src="photo2.jpg" alt="">
-            <div class="photo-caption">экспонат 02</div>
+            <div class="photo-caption">образец 02</div>
             <canvas class="scratch"></canvas>
           </div>
 
           <div class="photo-wrap">
             <img class="photo" src="photo3.jpg" alt="">
-            <div class="photo-caption">экспонат 03</div>
+            <div class="photo-caption">образец 03</div>
             <canvas class="scratch"></canvas>
           </div>
         </div>
+
+        <div class="pills">
+          <div class="pill"></div>
+          <div class="pill"></div>
+          <div class="pill"></div>
+        </div>
       </div>
 
-      <button class="next-button yellow" onclick="openCards()">
+      <button class="next-button alt" onclick="openCards()">
         дальше
       </button>
     </section>
 
     <section id="cards" class="section hidden">
-      <span class="section-number">02 / показания</span>
+      <span class="section-number">02 / симптомы</span>
       <h2>маленькие подсказки</h2>
 
       <div class="cards">
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
-            <div class="card-front">показание 01</div>
+            <div class="card-front">симптом 01</div>
             <div class="card-back">сначала песня не зацепила. потом всё изменилось.</div>
           </div>
         </div>
 
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
-            <div class="card-front">показание 02</div>
+            <div class="card-front">симптом 02</div>
             <div class="card-back">на концерте эта песня стала чем-то личным.</div>
           </div>
         </div>
 
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
-            <div class="card-front">показание 03</div>
+            <div class="card-front">симптом 03</div>
             <div class="card-back">иногда стоит просто довериться моменту.</div>
           </div>
         </div>
@@ -969,7 +1038,7 @@
     </section>
 
     <section id="game" class="section hidden">
-      <span class="section-number">04 / фрагменты</span>
+      <span class="section-number">04 / побочки</span>
       <h2>собери строки</h2>
 
       <p>
@@ -1040,7 +1109,7 @@
     </section>
 
     <section id="vinyl" class="section hidden">
-      <span class="section-number">05 / звук</span>
+      <span class="section-number">05 / сердцебиение</span>
       <h2>поставь иглу</h2>
 
       <div class="vinyl-stage" id="vinylStage">
@@ -1071,12 +1140,14 @@
     </section>
 
     <section id="final" class="section hidden">
-      <span class="section-number">06 / вложение</span>
+      <span class="section-number">06 / результат</span>
       <h2>для тебя</h2>
 
       <div class="final-card">
-        <div class="stamp">
-          вскрыть
+        <div class="pills">
+          <div class="pill"></div>
+          <div class="pill"></div>
+          <div class="pill"></div>
         </div>
 
         <p class="italic">
@@ -1266,10 +1337,10 @@
       const h = canvas.height;
 
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#0d0d0d";
+      ctx.fillStyle = "#07030d";
       ctx.fillRect(0, 0, w, h);
 
-      const colors = ["#c1121f", "#7a0b13", "#ede4cf", "#f1c40f", "#1a1a1a"];
+      const colors = ["#b6ff00", "#ff1e3c", "#7a2bff", "#ff2ec4", "#e8e6e0"];
 
       for (let i = 0; i < (w * h) / 12; i++) {
         ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
@@ -1278,15 +1349,15 @@
       }
 
       for (let i = 0; i < 22; i++) {
-        ctx.fillStyle = Math.random() < .5 ? "#c1121f" : "#7a0b13";
-        ctx.globalAlpha = .25 + Math.random() * .45;
+        ctx.fillStyle = colors[Math.floor(Math.random() * 4)];
+        ctx.globalAlpha = .2 + Math.random() * .4;
         ctx.fillRect(0, Math.random() * h, w, 2 + Math.random() * 9);
       }
 
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "rgba(13, 13, 13, .8)";
+      ctx.fillStyle = "rgba(7, 3, 13, .8)";
       ctx.fillRect(w / 2 - 82, h / 2 - 20, 164, 40);
-      ctx.fillStyle = "#f1c40f";
+      ctx.fillStyle = "#b6ff00";
       ctx.font = "bold 17px 'Courier New', monospace";
       ctx.textAlign = "center";
       ctx.fillText("сотри помехи", w / 2, h / 2 + 6);
