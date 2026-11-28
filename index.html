@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>примагнитило // 02.05.2026</title>
+  <title>дело № 02.05</title>
   <style>
     :root {
-      --night: #0b0221;
-      --purple: #2b0752;
-      --violet: #6a0f7a;
-      --pink: #ff2e97;
-      --orange: #ff6a4d;
-      --yellow: #ffd166;
-      --cyan: #2de2e6;
-      --white: #f7f2ff;
+      --black: #0d0d0d;
+      --charcoal: #161616;
+      --red: #c1121f;
+      --red-dark: #7a0b13;
+      --cream: #ede4cf;
+      --yellow: #f1c40f;
+      --paper: #f7f5ef;
+      --ink: #1a1a1a;
     }
 
     * {
@@ -24,12 +24,16 @@
       margin: 0;
       min-height: 100vh;
       padding: 0 16px 90px;
-      color: var(--white);
+      color: var(--cream);
       font-family: "Courier New", "Courier", monospace;
       text-align: center;
       overflow-x: hidden;
       background:
-        linear-gradient(180deg, var(--night) 0%, var(--purple) 35%, var(--violet) 60%, var(--pink) 85%, var(--orange) 100%);
+        radial-gradient(circle at 12% 8%, rgba(193, 18, 31, .28) 0 4%, transparent 9%),
+        radial-gradient(circle at 88% 18%, rgba(193, 18, 31, .2) 0 3%, transparent 8%),
+        radial-gradient(circle at 25% 62%, rgba(193, 18, 31, .18) 0 3%, transparent 7%),
+        radial-gradient(circle at 75% 82%, rgba(193, 18, 31, .25) 0 4%, transparent 9%),
+        linear-gradient(160deg, #0d0d0d, #161616 60%, #0d0d0d);
       position: relative;
     }
 
@@ -39,72 +43,59 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background:
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(193, 18, 31, .75) 0 2px, transparent 3px),
+        radial-gradient(circle at 72% 34%, rgba(193, 18, 31, .65) 0 3px, transparent 4px),
+        radial-gradient(circle at 38% 78%, rgba(193, 18, 31, .6) 0 2px, transparent 3px),
+        radial-gradient(circle at 86% 72%, rgba(193, 18, 31, .7) 0 3px, transparent 4px);
+      background-size: 240px 240px;
+      opacity: .5;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
         repeating-linear-gradient(
           to bottom,
-          rgba(255, 255, 255, .045) 0 1px,
+          rgba(255, 255, 255, .03) 0 1px,
           transparent 1px 4px
         );
-      mix-blend-mode: overlay;
+      opacity: .6;
     }
 
-    .sky {
+    .tape {
       position: relative;
-      z-index: 1;
-      height: 300px;
+      z-index: 2;
       margin: 0 -16px;
+      padding: 10px 0;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      border-top: 3px solid var(--black);
+      border-bottom: 3px solid var(--black);
       overflow: hidden;
+      white-space: nowrap;
     }
 
-    .sun {
-      position: absolute;
-      bottom: 118px;
-      left: 50%;
-      width: 210px;
-      height: 210px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: linear-gradient(180deg, var(--yellow) 0%, var(--orange) 35%, var(--pink) 70%, #8b00ff 100%);
-      box-shadow:
-        0 0 40px rgba(255, 45, 149, .8),
-        0 0 100px rgba(255, 106, 77, .5);
-      overflow: hidden;
+    .tape-inner {
+      display: inline-block;
+      animation: tape 24s linear infinite;
     }
 
-    .sun::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0 12px,
-        var(--night) 12px 18px
-      );
-      opacity: .55;
-    }
-
-    .grid {
-      position: absolute;
-      bottom: 0;
-      left: -50%;
-      width: 200%;
-      height: 240px;
-      background-image:
-        linear-gradient(rgba(45, 226, 230, .75) 2px, transparent 2px),
-        linear-gradient(90deg, rgba(45, 226, 230, .75) 2px, transparent 2px);
-      background-size: 46px 32px;
-      transform: perspective(320px) rotateX(64deg);
-      transform-origin: bottom;
-      animation: grid-move 2.4s linear infinite;
-    }
-
-    @keyframes grid-move {
+    @keyframes tape {
       from {
-        background-position: 0 0;
+        transform: translateX(0);
       }
 
       to {
-        background-position: 0 32px;
+        transform: translateX(-50%);
       }
     }
 
@@ -113,40 +104,49 @@
       z-index: 2;
     }
 
+    .case-label {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 9px 16px;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: rgba(13, 13, 13, .8);
+      border: 2px solid var(--red);
+      box-shadow: 0 0 16px rgba(193, 18, 31, .55);
+      transform: rotate(-2deg);
+    }
+
     h1 {
-      margin: 18px 0 10px;
+      margin: 18px 0 8px;
       font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
       font-size: 58px;
       line-height: .9;
       font-weight: 900;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--white);
+      color: var(--cream);
       text-shadow:
-        0 0 6px var(--cyan),
-        0 0 18px var(--cyan),
-        3px 3px 0 var(--pink),
-        6px 6px 0 rgba(255, 45, 149, .55);
+        3px 3px 0 var(--red),
+        6px 6px 0 rgba(193, 18, 31, .45);
       transform: rotate(-2deg);
     }
 
     h2 {
       display: inline-block;
       margin: 14px 0 8px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
       font-size: 21px;
       font-weight: 900;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(11, 2, 33, .75);
-      border: 2px solid var(--cyan);
-      box-shadow:
-        0 0 14px rgba(45, 226, 230, .7),
-        inset 0 0 14px rgba(45, 226, 230, .25);
-      text-shadow: 0 0 10px var(--cyan);
-      transform: rotate(-1deg);
+      color: var(--black);
+      background: var(--yellow);
+      border: 3px solid var(--black);
+      box-shadow: 5px 5px 0 var(--red);
+      transform: rotate(-1.5deg);
     }
 
     p {
@@ -154,7 +154,7 @@
       margin: 0 auto;
       font-size: 15px;
       line-height: 1.55;
-      color: var(--white);
+      color: var(--cream);
     }
 
     .italic {
@@ -164,28 +164,14 @@
       line-height: 1.55;
     }
 
-    .track-tag {
+    .section-number {
       display: block;
       margin-top: 55px;
       font-size: 11px;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: var(--cyan);
-      text-shadow: 0 0 10px var(--cyan);
-    }
-
-    .poster-date {
-      display: inline-block;
-      margin: 8px 0 22px;
-      padding: 8px 16px;
-      font-size: 13px;
-      letter-spacing: 3px;
-      color: var(--pink);
-      background: rgba(11, 2, 33, .7);
-      border: 2px solid var(--pink);
-      box-shadow: 0 0 16px rgba(255, 45, 149, .7);
-      text-shadow: 0 0 10px var(--pink);
-      transform: rotate(2deg);
+      color: var(--red);
+      text-shadow: 0 0 10px rgba(193, 18, 31, .7);
     }
 
     .section {
@@ -215,13 +201,12 @@
       font-size: 15px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(11, 2, 33, .75);
-      border: 2px solid var(--cyan);
+      color: var(--cream);
+      background: rgba(13, 13, 13, .85);
+      border: 2px solid var(--red);
       box-shadow:
-        0 0 14px rgba(45, 226, 230, .7),
-        inset 0 0 14px rgba(45, 226, 230, .2);
-      text-shadow: 0 0 10px var(--cyan);
+        0 0 16px rgba(193, 18, 31, .55),
+        inset 0 0 14px rgba(193, 18, 31, .18);
       cursor: pointer;
       transition: transform .15s ease, box-shadow .15s ease;
     }
@@ -229,55 +214,65 @@
     .next-button:hover {
       transform: translateY(-2px);
       box-shadow:
-        0 0 22px rgba(45, 226, 230, .9),
-        inset 0 0 18px rgba(45, 226, 230, .35);
+        0 0 24px rgba(193, 18, 31, .85),
+        inset 0 0 18px rgba(193, 18, 31, .3);
     }
 
     .next-button:active {
       transform: translateY(2px);
-      box-shadow: 0 0 8px rgba(45, 226, 230, .6);
+      box-shadow: 0 0 8px rgba(193, 18, 31, .6);
     }
 
-    .next-button.pink {
-      color: var(--pink);
-      border-color: var(--pink);
-      box-shadow:
-        0 0 14px rgba(255, 45, 149, .7),
-        inset 0 0 14px rgba(255, 45, 149, .2);
-      text-shadow: 0 0 10px var(--pink);
+    .next-button.yellow {
+      color: var(--black);
+      background: var(--yellow);
+      border-color: var(--black);
+      box-shadow: 5px 5px 0 var(--red);
     }
 
-    .panel {
+    .case-card {
       position: relative;
       max-width: 370px;
-      margin: 26px auto 0;
-      padding: 24px 16px 28px;
-      background: rgba(11, 2, 33, .72);
-      border: 2px solid var(--cyan);
-      box-shadow:
-        0 0 18px rgba(45, 226, 230, .35),
-        inset 0 0 22px rgba(45, 226, 230, .12);
-      backdrop-filter: blur(6px);
+      margin: 28px auto 0;
+      padding: 30px 18px 32px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--black);
+      box-shadow: 8px 8px 0 rgba(193, 18, 31, .65);
+      transform: rotate(-.6deg);
     }
 
-    .panel-label {
+    .case-card::before {
+      content: "";
       position: absolute;
-      top: -12px;
+      top: -14px;
       left: 50%;
-      transform: translateX(-50%);
-      padding: 5px 12px;
-      font-size: 10px;
-      letter-spacing: 3px;
+      width: 120px;
+      height: 26px;
+      transform: translateX(-50%) rotate(-3deg);
+      background: rgba(241, 196, 15, .75);
+      border-left: 1px dashed rgba(0, 0, 0, .3);
+      border-right: 1px dashed rgba(0, 0, 0, .3);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 14px;
+      right: 12px;
+      padding: 6px 10px;
+      font-size: 9px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--night);
-      background: var(--cyan);
-      box-shadow: 0 0 14px rgba(45, 226, 230, .8);
+      color: var(--red);
+      border: 3px double var(--red);
+      transform: rotate(9deg);
+      opacity: .85;
     }
 
     .photos {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 30px;
     }
 
     .photo-wrap {
@@ -287,25 +282,21 @@
       aspect-ratio: 3 / 4;
       margin: 0 auto;
       overflow: hidden;
-      border: 2px solid var(--pink);
-      box-shadow:
-        0 0 18px rgba(255, 45, 149, .55),
-        inset 0 0 18px rgba(255, 45, 149, .15);
-      background: var(--night);
+      border: 8px solid var(--cream);
+      background: var(--black);
+      box-shadow: 8px 8px 0 rgba(193, 18, 31, .55);
+    }
+
+    .photo-wrap:nth-child(1) {
+      transform: rotate(-2deg);
     }
 
     .photo-wrap:nth-child(2) {
-      border-color: var(--cyan);
-      box-shadow:
-        0 0 18px rgba(45, 226, 230, .55),
-        inset 0 0 18px rgba(45, 226, 230, .15);
+      transform: rotate(1.5deg);
     }
 
     .photo-wrap:nth-child(3) {
-      border-color: var(--yellow);
-      box-shadow:
-        0 0 18px rgba(255, 209, 102, .5),
-        inset 0 0 18px rgba(255, 209, 102, .15);
+      transform: rotate(-1deg);
     }
 
     .photo {
@@ -314,6 +305,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: grayscale(1) contrast(1.1);
       display: block;
     }
 
@@ -322,14 +314,13 @@
       bottom: 10px;
       left: 10px;
       z-index: 3;
-      padding: 4px 8px;
+      padding: 5px 9px;
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(11, 2, 33, .8);
-      border: 1px solid var(--cyan);
-      box-shadow: 0 0 10px rgba(45, 226, 230, .6);
+      color: var(--cream);
+      background: rgba(13, 13, 13, .85);
+      border: 1px solid var(--red);
     }
 
     .scratch {
@@ -351,17 +342,42 @@
     .cards {
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 28px;
       margin-top: 26px;
     }
 
     .card {
+      position: relative;
       width: 100%;
       max-width: 330px;
-      height: 185px;
+      height: 190px;
       margin: 0 auto;
       perspective: 1000px;
       cursor: pointer;
+    }
+
+    .card:nth-child(1) {
+      transform: rotate(-1.5deg);
+    }
+
+    .card:nth-child(2) {
+      transform: rotate(1deg);
+    }
+
+    .card:nth-child(3) {
+      transform: rotate(-.6deg);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 90px;
+      height: 22px;
+      transform: translateX(-50%) rotate(-3deg);
+      background: rgba(241, 196, 15, .75);
+      z-index: 2;
     }
 
     .card-inner {
@@ -383,35 +399,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      border: 2px solid var(--pink);
-      background: rgba(11, 2, 33, .8);
-      color: var(--pink);
+      padding: 26px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--black);
+      box-shadow: 6px 6px 0 rgba(193, 18, 31, .55);
       font-size: 15px;
       line-height: 1.45;
       backface-visibility: hidden;
-      box-shadow:
-        0 0 18px rgba(255, 45, 149, .5),
-        inset 0 0 18px rgba(255, 45, 149, .15);
-      text-shadow: 0 0 10px var(--pink);
     }
 
     .card-front {
-      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 4px;
+      font-size: 12px;
+      letter-spacing: 3px;
       text-transform: uppercase;
     }
 
     .card-back {
       transform: rotateY(180deg);
-      color: var(--cyan);
-      border-color: var(--cyan);
-      box-shadow:
-        0 0 18px rgba(45, 226, 230, .5),
-        inset 0 0 18px rgba(45, 226, 230, .15);
-      text-shadow: 0 0 10px var(--cyan);
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
       font-style: italic;
     }
 
@@ -419,22 +425,19 @@
       max-width: 360px;
       margin: 26px auto 0;
       padding: 26px 18px 30px;
-      background: rgba(11, 2, 33, .75);
-      border: 2px solid var(--pink);
-      box-shadow:
-        0 0 20px rgba(255, 45, 149, .45),
-        inset 0 0 24px rgba(255, 45, 149, .12);
-      backdrop-filter: blur(6px);
-      transform: rotate(-.8deg);
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--black);
+      box-shadow: 8px 8px 0 rgba(193, 18, 31, .6);
+      transform: rotate(-.7deg);
     }
 
     .radio-screen {
       padding: 22px 12px;
-      background: rgba(11, 2, 33, .9);
-      border: 2px solid var(--cyan);
-      box-shadow:
-        inset 0 0 20px rgba(45, 226, 230, .55),
-        0 0 16px rgba(45, 226, 230, .4);
+      color: var(--red);
+      background: var(--black);
+      border: 3px solid var(--red);
+      box-shadow: inset 0 0 18px rgba(193, 18, 31, .6);
       animation: radio-flicker 2.4s infinite;
     }
 
@@ -443,8 +446,7 @@
       font-size: 48px;
       font-weight: 900;
       letter-spacing: 5px;
-      color: var(--cyan);
-      text-shadow: 0 0 16px var(--cyan);
+      text-shadow: 0 0 14px var(--red);
       animation: radio-shake .18s steps(2) infinite;
     }
 
@@ -453,16 +455,13 @@
       width: 130px;
       height: 130px;
       margin: 28px auto 0;
-      border: 2px solid var(--pink);
+      border: 3px solid var(--black);
       border-radius: 50%;
       background:
         repeating-conic-gradient(
-          rgba(255, 45, 149, .5) 0 8deg,
-          rgba(11, 2, 33, .9) 8deg 16deg
+          var(--red) 0 8deg,
+          var(--black) 8deg 16deg
         );
-      box-shadow:
-        0 0 18px rgba(255, 45, 149, .6),
-        inset 0 0 18px rgba(255, 45, 149, .2);
       cursor: grab;
       touch-action: none;
       user-select: none;
@@ -475,10 +474,9 @@
     .radio-knob-inner {
       position: absolute;
       inset: 20px;
-      border: 2px solid var(--cyan);
+      border: 3px solid var(--black);
       border-radius: 50%;
-      background: rgba(11, 2, 33, .9);
-      box-shadow: inset 0 0 14px rgba(45, 226, 230, .4);
+      background: var(--cream);
       transition: transform .08s linear;
     }
 
@@ -486,11 +484,10 @@
       position: absolute;
       top: 6px;
       left: 50%;
-      width: 3px;
+      width: 4px;
       height: 24px;
-      margin-left: -1.5px;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
+      margin-left: -2px;
+      background: var(--red);
     }
 
     .radio-scale {
@@ -499,18 +496,18 @@
       letter-spacing: 3px;
       display: flex;
       justify-content: space-between;
-      color: var(--cyan);
-      opacity: .8;
+      color: var(--ink);
     }
 
     .radio-story {
       max-width: 360px;
       margin: 22px auto 0;
       padding: 20px;
-      color: var(--cyan);
-      background: rgba(11, 2, 33, .8);
-      border: 1px dashed var(--cyan);
-      box-shadow: 0 0 16px rgba(45, 226, 230, .35);
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px dashed var(--red);
+      box-shadow: 5px 5px 0 rgba(193, 18, 31, .45);
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
       font-style: italic;
       font-size: 16px;
       line-height: 1.5;
@@ -521,14 +518,14 @@
     .game-counter {
       display: inline-block;
       margin-top: 18px;
-      padding: 6px 14px;
+      padding: 7px 14px;
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--pink);
-      background: rgba(11, 2, 33, .75);
-      border: 2px solid var(--pink);
-      box-shadow: 0 0 12px rgba(255, 45, 149, .6);
+      color: var(--cream);
+      background: rgba(13, 13, 13, .85);
+      border: 2px solid var(--red);
+      box-shadow: 0 0 12px rgba(193, 18, 31, .5);
     }
 
     .game-board {
@@ -551,38 +548,27 @@
       font-family: inherit;
       font-size: 13px;
       line-height: 1.35;
-      color: var(--cyan);
-      background: rgba(11, 2, 33, .8);
-      border: 2px solid var(--cyan);
-      box-shadow:
-        0 0 12px rgba(45, 226, 230, .45),
-        inset 0 0 12px rgba(45, 226, 230, .12);
+      color: var(--cream);
+      background: rgba(13, 13, 13, .85);
+      border: 2px solid var(--red);
+      box-shadow: 4px 4px 0 rgba(193, 18, 31, .4);
       cursor: pointer;
       transition: transform .15s ease, box-shadow .15s ease;
     }
 
-    .game-button.left {
-      color: var(--pink);
-      border-color: var(--pink);
-      box-shadow:
-        0 0 12px rgba(255, 45, 149, .45),
-        inset 0 0 12px rgba(255, 45, 149, .12);
-    }
-
     .game-button.selected {
-      transform: scale(1.03);
-      box-shadow:
-        0 0 20px rgba(255, 209, 102, .8),
-        inset 0 0 16px rgba(255, 209, 102, .3);
-      border-color: var(--yellow);
-      color: var(--yellow);
+      transform: scale(1.03) rotate(-1deg);
+      color: var(--black);
+      background: var(--yellow);
+      border-color: var(--black);
+      box-shadow: 4px 4px 0 var(--red);
     }
 
     .game-button.matched {
-      color: var(--night);
-      background: var(--cyan);
-      border-color: var(--cyan);
-      box-shadow: 0 0 18px rgba(45, 226, 230, .8);
+      color: var(--cream);
+      background: var(--red);
+      border-color: var(--red);
+      box-shadow: none;
       pointer-events: none;
     }
 
@@ -598,18 +584,18 @@
       width: 270px;
       height: 270px;
       margin: 0 auto;
-      border: 2px solid var(--cyan);
+      border: 3px solid var(--cream);
       border-radius: 50%;
       background:
-        radial-gradient(circle at 35% 30%, rgba(45, 226, 230, .35) 0 10%, transparent 30%),
+        radial-gradient(circle at 35% 30%, rgba(237, 228, 207, .18) 0 8%, transparent 25%),
         repeating-radial-gradient(
           circle at center,
-          rgba(11, 2, 33, .95) 0 5px,
-          rgba(255, 45, 149, .25) 5px 6px
+          #0d0d0d 0 5px,
+          #1a1a1a 5px 6px
         );
       box-shadow:
-        0 0 24px rgba(255, 45, 149, .6),
-        0 0 60px rgba(45, 226, 230, .35);
+        0 0 22px rgba(193, 18, 31, .55),
+        10px 10px 0 rgba(193, 18, 31, .45);
       animation: vinyl-spin 7s linear infinite;
       animation-play-state: paused;
     }
@@ -628,22 +614,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(11, 2, 33, .9);
-      border: 2px solid var(--pink);
+      background: var(--cream);
+      border: 3px solid var(--black);
       border-radius: 50%;
-      box-shadow:
-        0 0 18px rgba(255, 45, 149, .7),
-        inset 0 0 18px rgba(255, 45, 149, .2);
     }
 
     .vinyl-heart {
       width: 34px;
       height: 34px;
-      fill: var(--pink);
-      stroke: var(--cyan);
+      fill: var(--red);
+      stroke: var(--black);
       stroke-width: 1.5;
       display: block;
-      filter: drop-shadow(0 0 8px var(--pink));
     }
 
     .vinyl-needle {
@@ -662,8 +644,7 @@
       right: 28px;
       width: 7px;
       height: 165px;
-      background: var(--cyan);
-      box-shadow: 0 0 14px rgba(45, 226, 230, .8);
+      background: var(--cream);
       transform-origin: top center;
       transform: rotate(-28deg);
       transition: transform .9s ease;
@@ -679,9 +660,9 @@
       left: -5px;
       width: 16px;
       height: 16px;
-      background: var(--pink);
+      background: var(--red);
+      border: 2px solid var(--cream);
       border-radius: 50%;
-      box-shadow: 0 0 14px var(--pink);
     }
 
     .eq {
@@ -696,8 +677,7 @@
     .eq span {
       width: 9px;
       height: 100%;
-      background: linear-gradient(to top, var(--pink), var(--cyan));
-      box-shadow: 0 0 10px rgba(45, 226, 230, .7);
+      background: linear-gradient(to top, var(--red), var(--yellow));
       transform-origin: bottom;
       transform: scaleY(.15);
       animation: eq .9s ease-in-out infinite;
@@ -724,10 +704,10 @@
       font-style: italic;
       font-size: 17px;
       line-height: 1.6;
-      color: var(--cyan);
-      background: rgba(11, 2, 33, .8);
-      border: 1px dashed var(--cyan);
-      box-shadow: 0 0 16px rgba(45, 226, 230, .35);
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px dashed var(--red);
+      box-shadow: 5px 5px 0 rgba(193, 18, 31, .45);
     }
 
     .vinyl-line {
@@ -742,14 +722,14 @@
     }
 
     .final-card {
+      position: relative;
       max-width: 380px;
       margin: 28px auto 0;
-      padding: 36px 22px 30px;
-      background: rgba(11, 2, 33, .8);
-      border: 2px solid var(--pink);
-      box-shadow:
-        0 0 22px rgba(255, 45, 149, .5),
-        inset 0 0 24px rgba(255, 45, 149, .15);
+      padding: 38px 22px 32px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--black);
+      box-shadow: 10px 10px 0 rgba(193, 18, 31, .55);
       transform: rotate(-1deg);
     }
 
@@ -762,13 +742,10 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       text-decoration: none;
-      color: var(--pink);
-      background: rgba(11, 2, 33, .75);
-      border: 2px solid var(--pink);
-      box-shadow:
-        0 0 16px rgba(255, 45, 149, .7),
-        inset 0 0 14px rgba(255, 45, 149, .2);
-      text-shadow: 0 0 10px var(--pink);
+      color: var(--cream);
+      background: var(--red);
+      border: 2px solid var(--black);
+      box-shadow: 5px 5px 0 var(--black);
     }
 
     .note {
@@ -776,8 +753,8 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--cyan);
-      opacity: .8;
+      color: var(--ink);
+      opacity: .75;
     }
 
     @keyframes eq {
@@ -854,14 +831,17 @@
   </style>
 </head>
 <body>
-  <div class="sky">
-    <div class="sun"></div>
-    <div class="grid"></div>
+  <div class="tape">
+    <div class="tape-inner">
+      дело № 02.05 ★ вещественное доказательство ★ не вскрывать ★ дело № 02.05 ★ вещественное доказательство ★ не вскрывать ★ дело № 02.05 ★ вещественное доказательство ★ не вскрывать ★&nbsp;
+    </div>
   </div>
 
   <div class="page">
     <section class="section visible start">
-      <div class="poster-date">02.05.2026</div>
+      <div class="case-label">
+        личное дело · статус: открыто
+      </div>
 
       <h1>
         при&shy;тя&shy;жение
@@ -873,67 +853,67 @@
       </p>
 
       <button class="next-button" onclick="openPhotos()">
-        включить сигнал
+        открыть дело
       </button>
     </section>
 
     <section id="photos" class="section hidden">
-      <span class="track-tag">трек 01 / кадры</span>
+      <span class="section-number">01 / улики</span>
       <h2>смотри, что у меня есть</h2>
 
-      <div class="panel">
-        <div class="panel-label">
-          сотри помехи
+      <div class="case-card">
+        <div class="stamp">
+          улика
         </div>
 
         <div class="photos">
           <div class="photo-wrap">
             <img class="photo" src="photo1.jpg" alt="">
-            <div class="photo-caption">кадр 01</div>
+            <div class="photo-caption">экспонат 01</div>
             <canvas class="scratch"></canvas>
           </div>
 
           <div class="photo-wrap">
             <img class="photo" src="photo2.jpg" alt="">
-            <div class="photo-caption">кадр 02</div>
+            <div class="photo-caption">экспонат 02</div>
             <canvas class="scratch"></canvas>
           </div>
 
           <div class="photo-wrap">
             <img class="photo" src="photo3.jpg" alt="">
-            <div class="photo-caption">кадр 03</div>
+            <div class="photo-caption">экспонат 03</div>
             <canvas class="scratch"></canvas>
           </div>
         </div>
       </div>
 
-      <button class="next-button pink" onclick="openCards()">
+      <button class="next-button yellow" onclick="openCards()">
         дальше
       </button>
     </section>
 
     <section id="cards" class="section hidden">
-      <span class="track-tag">трек 02 / кассеты</span>
+      <span class="section-number">02 / показания</span>
       <h2>маленькие подсказки</h2>
 
       <div class="cards">
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
-            <div class="card-front">кассета 01</div>
+            <div class="card-front">показание 01</div>
             <div class="card-back">сначала песня не зацепила. потом всё изменилось.</div>
           </div>
         </div>
 
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
-            <div class="card-front">кассета 02</div>
+            <div class="card-front">показание 02</div>
             <div class="card-back">на концерте эта песня стала чем-то личным.</div>
           </div>
         </div>
 
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
-            <div class="card-front">кассета 03</div>
+            <div class="card-front">показание 03</div>
             <div class="card-back">иногда стоит просто довериться моменту.</div>
           </div>
         </div>
@@ -945,7 +925,7 @@
     </section>
 
     <section id="radio" class="section hidden">
-      <span class="track-tag">трек 03 / эфир</span>
+      <span class="section-number">03 / частота</span>
       <h2>настрой частоту</h2>
 
       <div class="radio-body">
@@ -989,7 +969,7 @@
     </section>
 
     <section id="game" class="section hidden">
-      <span class="track-tag">трек 04 / сигнал</span>
+      <span class="section-number">04 / фрагменты</span>
       <h2>собери строки</h2>
 
       <p>
@@ -997,7 +977,7 @@
       </p>
 
       <div class="game-counter" id="gameCounter">
-        сигнал 0 из 6
+        восстановлено 0 из 6
       </div>
 
       <div class="game-board">
@@ -1060,7 +1040,7 @@
     </section>
 
     <section id="vinyl" class="section hidden">
-      <span class="track-tag">трек 05 / винил</span>
+      <span class="section-number">05 / звук</span>
       <h2>поставь иглу</h2>
 
       <div class="vinyl-stage" id="vinylStage">
@@ -1085,16 +1065,20 @@
         <div class="vinyl-text" id="vinylText"></div>
       </div>
 
-      <button class="next-button pink hidden" id="vinylNextButton" onclick="openFinal()">
+      <button class="next-button hidden" id="vinylNextButton" onclick="openFinal()">
         открыть подарок
       </button>
     </section>
 
     <section id="final" class="section hidden">
-      <span class="track-tag">финальная передача</span>
+      <span class="section-number">06 / вложение</span>
       <h2>для тебя</h2>
 
       <div class="final-card">
+        <div class="stamp">
+          вскрыть
+        </div>
+
         <p class="italic">
           кое-что уже ждёт тебя в telegram.
         </p>
@@ -1282,10 +1266,10 @@
       const h = canvas.height;
 
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#0b0221";
+      ctx.fillStyle = "#0d0d0d";
       ctx.fillRect(0, 0, w, h);
 
-      const colors = ["#ff2e97", "#2de2e6", "#ffd166", "#6a0f7a", "#ffffff"];
+      const colors = ["#c1121f", "#7a0b13", "#ede4cf", "#f1c40f", "#1a1a1a"];
 
       for (let i = 0; i < (w * h) / 12; i++) {
         ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
@@ -1294,15 +1278,15 @@
       }
 
       for (let i = 0; i < 22; i++) {
-        ctx.fillStyle = colors[Math.floor(Math.random() * 3)];
-        ctx.globalAlpha = .2 + Math.random() * .4;
+        ctx.fillStyle = Math.random() < .5 ? "#c1121f" : "#7a0b13";
+        ctx.globalAlpha = .25 + Math.random() * .45;
         ctx.fillRect(0, Math.random() * h, w, 2 + Math.random() * 9);
       }
 
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "rgba(11, 2, 33, .8)";
+      ctx.fillStyle = "rgba(13, 13, 13, .8)";
       ctx.fillRect(w / 2 - 82, h / 2 - 20, 164, 40);
-      ctx.fillStyle = "#2de2e6";
+      ctx.fillStyle = "#f1c40f";
       ctx.font = "bold 17px 'Courier New', monospace";
       ctx.textAlign = "center";
       ctx.fillText("сотри помехи", w / 2, h / 2 + 6);
@@ -1427,7 +1411,7 @@
 
         matchedPairs++;
         document.getElementById("gameCounter").textContent =
-          "сигнал " + matchedPairs + " из 6";
+          "восстановлено " + matchedPairs + " из 6";
 
         selectedLeft = null;
 
