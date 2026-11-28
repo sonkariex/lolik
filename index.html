@@ -3,36 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>02.05 // побочка</title>
+  <title>дело открыто</title>
   <style>
     :root {
-      --void: #07030d;
-      --deep: #140a22;
-      --toxic: #b6ff00;
-      --blood: #ff1e3c;
-      --violet: #7a2bff;
-      --pink: #ff2ec4;
-      --paper: #e8e6e0;
-      --ink: #0a0a0a;
+      --black: #0b0b0b;
+      --char: #151515;
+      --blood: #b3001b;
+      --red: #e0112f;
+      --yellow: #ffd400;
+      --cream: #ede4cf;
+      --paper: #f4f1e8;
+      --splat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='700' viewBox='0 0 420 700'%3E%3Cg fill='%23b3001b'%3E%3Ccircle cx='70' cy='90' r='30'/%3E%3Ccircle cx='115' cy='60' r='8'/%3E%3Ccircle cx='30' cy='150' r='7'/%3E%3Ccircle cx='125' cy='135' r='5'/%3E%3Ccircle cx='95' cy='30' r='4'/%3E%3Ccircle cx='20' cy='60' r='5'/%3E%3Cpath d='M64 100 L64 190 Q64 200 70 200 Q76 200 76 190 L76 100 Z'/%3E%3Ccircle cx='330' cy='300' r='42'/%3E%3Ccircle cx='385' cy='265' r='9'/%3E%3Ccircle cx='280' cy='340' r='7'/%3E%3Ccircle cx='375' cy='350' r='6'/%3E%3Ccircle cx='300' cy='255' r='5'/%3E%3Ccircle cx='345' cy='225' r='4'/%3E%3Cpath d='M322 330 L322 440 Q322 452 330 452 Q338 452 338 440 L338 330 Z'/%3E%3Cpath d='M350 335 L350 390 Q350 398 355 398 Q360 398 360 390 L360 335 Z'/%3E%3Ccircle cx='110' cy='520' r='26'/%3E%3Ccircle cx='150' cy='495' r='7'/%3E%3Ccircle cx='70' cy='555' r='6'/%3E%3Ccircle cx='160' cy='545' r='5'/%3E%3Ccircle cx='120' cy='470' r='4'/%3E%3Cpath d='M104 540 L104 640 Q104 650 110 650 Q116 650 116 640 L116 540 Z'/%3E%3Ccircle cx='360' cy='620' r='20'/%3E%3Ccircle cx='390' cy='600' r='6'/%3E%3Ccircle cx='330' cy='650' r='5'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 0 16px 90px;
-      color: var(--paper);
+      padding: 0 16px 100px;
+      color: var(--cream);
       font-family: "Courier New", "Courier", monospace;
       text-align: center;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 18% 12%, rgba(182, 255, 0, .18), transparent 30%),
-        radial-gradient(circle at 82% 25%, rgba(255, 30, 60, .22), transparent 32%),
-        radial-gradient(circle at 25% 80%, rgba(122, 43, 255, .3), transparent 38%),
-        linear-gradient(170deg, #07030d, #140a22 55%, #07030d);
+        radial-gradient(circle at 50% 0%, #2a0a0f 0%, transparent 55%),
+        linear-gradient(180deg, #0b0b0b, #151515 60%, #0b0b0b);
       position: relative;
     }
 
@@ -42,121 +44,120 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-image:
-        repeating-linear-gradient(
-          to bottom,
-          rgba(255, 255, 255, .04) 0 1px,
-          transparent 1px 4px
-        );
-      mix-blend-mode: overlay;
+      background-image: var(--splat), var(--splat);
+      background-size: 420px 700px, 300px 500px;
+      background-position: 0 0, 170px 240px;
+      background-repeat: repeat, repeat;
+      opacity: .6;
     }
 
     body::after {
       content: "";
       position: fixed;
-      inset: -20%;
-      z-index: 0;
+      inset: 0;
+      z-index: 4;
       pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      opacity: .13;
-      mix-blend-mode: overlay;
-      animation: glitch-noise .8s steps(4) infinite;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, .03) 0 1px,
+        transparent 1px 4px
+      );
     }
 
-    @keyframes glitch-noise {
-      0% { transform: translate(0, 0); }
-      25% { transform: translate(-2%, 1%); }
-      50% { transform: translate(2%, -2%); }
-      75% { transform: translate(-1%, -1%); }
-      100% { transform: translate(2%, 1%); }
-    }
-
-    .warning {
-      position: relative;
-      z-index: 2;
-      margin: 0 -16px;
-      padding: 9px 0;
+    .bg-tape {
+      position: fixed;
+      left: -50%;
+      width: 200%;
+      padding: 7px 0;
       overflow: hidden;
       white-space: nowrap;
-      background: var(--toxic);
-      color: var(--ink);
-      font-size: 11px;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      border-top: 3px solid var(--black);
+      border-bottom: 3px solid var(--black);
+      opacity: .82;
+      z-index: 1;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .6);
+    }
+
+    .bg-tape.t1 {
+      top: 14%;
+      transform: rotate(-13deg);
+    }
+
+    .bg-tape.t2 {
+      top: 46%;
+      transform: rotate(9deg);
+    }
+
+    .bg-tape.t3 {
+      top: 80%;
+      transform: rotate(-8deg);
+    }
+
+    .ticker {
+      position: relative;
+      z-index: 5;
+      margin: 0 -16px;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      background: var(--blood);
+      color: var(--cream);
+      font-size: 12px;
       font-weight: bold;
       letter-spacing: 4px;
       text-transform: uppercase;
-      border-bottom: 3px solid var(--ink);
+      border-bottom: 3px solid var(--black);
+      box-shadow: 0 4px 16px rgba(179, 0, 27, .6);
     }
 
-    .warning-inner {
+    .ticker-inner {
       display: inline-block;
-      animation: warning 20s linear infinite;
+      animation: ticker 26s linear infinite;
     }
 
-    @keyframes warning {
+    @keyframes ticker {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
     }
 
     .page {
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
 
-    .dose-tag {
+    .case-no {
       display: inline-block;
       margin-top: 28px;
-      padding: 8px 15px;
-      font-size: 10px;
+      padding: 8px 14px;
+      font-size: 11px;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: var(--toxic);
-      background: rgba(7, 3, 13, .8);
-      border: 2px solid var(--toxic);
-      box-shadow: 0 0 16px rgba(182, 255, 0, .55);
+      color: var(--cream);
+      background: rgba(11, 11, 11, .92);
+      border: 2px solid var(--red);
+      box-shadow: 0 0 16px rgba(224, 17, 47, .5);
       transform: rotate(-2deg);
     }
 
     h1 {
-      margin: 16px 0 8px;
+      margin: 0 0 10px;
       font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
-      font-size: 62px;
-      line-height: .85;
+      font-size: 54px;
+      line-height: .92;
       font-weight: 900;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--paper);
+      color: var(--cream);
       text-shadow:
-        4px 0 0 var(--blood),
-        -4px 0 0 var(--toxic),
-        0 0 22px rgba(255, 46, 196, .65);
-      animation: glitch-text 3.5s infinite;
-      transform: rotate(-2deg);
-    }
-
-    @keyframes glitch-text {
-      0%, 88%, 100% {
-        transform: rotate(-2deg) translate(0, 0);
-        text-shadow:
-          4px 0 0 var(--blood),
-          -4px 0 0 var(--toxic),
-          0 0 22px rgba(255, 46, 196, .65);
-      }
-
-      90% {
-        transform: rotate(-2deg) translate(-3px, 1px);
-        text-shadow:
-          -6px 0 0 var(--toxic),
-          6px 0 0 var(--blood),
-          0 0 26px rgba(255, 46, 196, .9);
-      }
-
-      93% {
-        transform: rotate(-2deg) translate(3px, -1px);
-        text-shadow:
-          6px 0 0 var(--toxic),
-          -6px 0 0 var(--blood),
-          0 0 26px rgba(255, 46, 196, .9);
-      }
+        3px 3px 0 var(--blood),
+        0 0 18px rgba(0, 0, 0, .9);
     }
 
     h2 {
@@ -168,9 +169,9 @@
       font-weight: 900;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--ink);
-      background: var(--toxic);
-      border: 3px solid var(--ink);
+      color: var(--cream);
+      background: var(--black);
+      border: 3px solid var(--yellow);
       box-shadow: 5px 5px 0 var(--blood);
       transform: rotate(-1.5deg);
     }
@@ -180,7 +181,7 @@
       margin: 0 auto;
       font-size: 15px;
       line-height: 1.55;
-      color: var(--paper);
+      color: var(--cream);
     }
 
     .italic {
@@ -191,13 +192,15 @@
     }
 
     .section-number {
-      display: block;
+      display: inline-block;
       margin-top: 55px;
+      padding: 5px 12px;
       font-size: 11px;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: var(--blood);
-      text-shadow: 0 0 10px rgba(255, 30, 60, .8);
+      color: var(--red);
+      background: rgba(11, 11, 11, .92);
+      border: 1px solid var(--red);
     }
 
     .section {
@@ -216,21 +219,68 @@
     }
 
     .start {
-      padding-top: 18px;
+      padding-top: 10px;
+    }
+
+    .file {
+      position: relative;
+      max-width: 370px;
+      margin: 24px auto 0;
+      padding: 30px 20px 32px;
+      background: rgba(11, 11, 11, .92);
+      border: 2px solid var(--cream);
+      box-shadow:
+        8px 8px 0 rgba(179, 0, 27, .85),
+        0 0 30px rgba(0, 0, 0, .8);
+      overflow: hidden;
+    }
+
+    .file::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      bottom: -30px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 40% 40%, var(--red) 0 28%, var(--blood) 29% 55%, transparent 56%);
+      opacity: .7;
+      pointer-events: none;
+    }
+
+    .stamp {
+      position: absolute;
+      top: 12px;
+      right: 10px;
+      padding: 5px 9px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 3px double var(--red);
+      transform: rotate(9deg);
+      background: rgba(11, 11, 11, .6);
+      z-index: 4;
     }
 
     .next-button {
       display: inline-block;
       margin-top: 26px;
-      padding: 16px 30px;
+      padding: 15px 28px;
       font-family: inherit;
       font-size: 15px;
+      font-weight: bold;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--ink);
-      background: var(--toxic);
-      border: 3px solid var(--ink);
-      box-shadow: 6px 6px 0 var(--blood);
+      color: var(--black);
+      border: 7px solid transparent;
+      background:
+        linear-gradient(var(--yellow), var(--yellow)) padding-box,
+        repeating-linear-gradient(-45deg, var(--yellow) 0 10px, var(--black) 10px 20px) border-box;
+      box-shadow:
+        5px 5px 0 var(--blood),
+        0 0 22px rgba(0, 0, 0, .8);
       cursor: pointer;
       transition: transform .15s ease, box-shadow .15s ease;
     }
@@ -240,77 +290,20 @@
       box-shadow: 2px 2px 0 var(--blood);
     }
 
-    .next-button.alt {
-      color: var(--paper);
-      background: var(--violet);
-      border-color: var(--toxic);
-      box-shadow: 6px 6px 0 var(--pink);
-    }
-
-    .lab-card {
-      position: relative;
-      max-width: 370px;
-      margin: 28px auto 0;
-      padding: 30px 18px 32px;
-      background: rgba(20, 10, 34, .8);
-      border: 2px solid var(--toxic);
+    .next-button.dark {
+      color: var(--cream);
+      background:
+        linear-gradient(var(--black), var(--black)) padding-box,
+        repeating-linear-gradient(-45deg, var(--red) 0 10px, var(--black) 10px 20px) border-box;
       box-shadow:
-        0 0 20px rgba(182, 255, 0, .3),
-        inset 0 0 24px rgba(182, 255, 0, .08);
-      backdrop-filter: blur(6px);
-      transform: rotate(-.5deg);
-    }
-
-    .biohazard {
-      position: absolute;
-      top: -20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 48px;
-      height: 48px;
-      color: var(--blood);
-      background: var(--ink);
-      border: 3px solid var(--blood);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 900;
-      box-shadow: 0 0 18px rgba(255, 30, 60, .7);
-    }
-
-    .pills {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .pill {
-      width: 34px;
-      height: 16px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--pink) 50%, var(--toxic) 50%);
-      border: 2px solid var(--ink);
-      box-shadow: 0 0 14px rgba(255, 46, 196, .55);
-      transform: rotate(-8deg);
-    }
-
-    .pill:nth-child(2) {
-      background: linear-gradient(90deg, var(--toxic) 50%, var(--violet) 50%);
-      transform: rotate(6deg);
-    }
-
-    .pill:nth-child(3) {
-      background: linear-gradient(90deg, var(--blood) 50%, var(--paper) 50%);
-      transform: rotate(-4deg);
+        5px 5px 0 var(--yellow),
+        0 0 22px rgba(0, 0, 0, .8);
     }
 
     .photos {
       display: flex;
       flex-direction: column;
-      gap: 30px;
+      gap: 32px;
     }
 
     .photo-wrap {
@@ -320,25 +313,21 @@
       aspect-ratio: 3 / 4;
       margin: 0 auto;
       overflow: hidden;
-      border: 3px solid var(--toxic);
-      box-shadow:
-        0 0 18px rgba(182, 255, 0, .4),
-        inset 0 0 18px rgba(182, 255, 0, .1);
-      background: var(--ink);
+      border: 8px solid var(--paper);
+      background: var(--black);
+      box-shadow: 6px 6px 0 rgba(179, 0, 27, .8);
+    }
+
+    .photo-wrap:nth-child(1) {
+      transform: rotate(-2deg);
     }
 
     .photo-wrap:nth-child(2) {
-      border-color: var(--blood);
-      box-shadow:
-        0 0 18px rgba(255, 30, 60, .45),
-        inset 0 0 18px rgba(255, 30, 60, .1);
+      transform: rotate(1.5deg);
     }
 
     .photo-wrap:nth-child(3) {
-      border-color: var(--violet);
-      box-shadow:
-        0 0 18px rgba(122, 43, 255, .5),
-        inset 0 0 18px rgba(122, 43, 255, .12);
+      transform: rotate(-1deg);
     }
 
     .photo {
@@ -347,21 +336,41 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: grayscale(1) contrast(1.1);
       display: block;
+    }
+
+    .marker {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 3;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--black);
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      padding-top: 8px;
     }
 
     .photo-caption {
       position: absolute;
-      bottom: 10px;
-      left: 10px;
+      bottom: 8px;
+      left: 8px;
       z-index: 3;
-      padding: 5px 9px;
+      padding: 4px 8px;
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--ink);
-      background: var(--toxic);
-      border: 2px solid var(--ink);
+      color: var(--cream);
+      background: rgba(11, 11, 11, .9);
+      border: 1px solid var(--red);
     }
 
     .scratch {
@@ -409,6 +418,19 @@
       transform: rotate(-.6deg);
     }
 
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 96px;
+      height: 22px;
+      transform: translateX(-50%) rotate(-3deg);
+      background: rgba(255, 212, 0, .85);
+      z-index: 2;
+      pointer-events: none;
+    }
+
     .card-inner {
       position: relative;
       width: 100%;
@@ -429,34 +451,27 @@
       align-items: center;
       justify-content: center;
       padding: 26px;
-      border: 3px solid var(--toxic);
-      background: rgba(7, 3, 13, .85);
-      color: var(--toxic);
+      background: var(--paper);
+      color: var(--black);
+      border: 2px solid var(--black);
+      box-shadow: 6px 6px 0 rgba(179, 0, 27, .85);
       font-size: 15px;
       line-height: 1.45;
       backface-visibility: hidden;
-      box-shadow:
-        0 0 18px rgba(182, 255, 0, .35),
-        inset 0 0 18px rgba(182, 255, 0, .1);
-      text-shadow: 0 0 10px rgba(182, 255, 0, .7);
     }
 
     .card-front {
-      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
-      font-size: 24px;
-      font-weight: 900;
+      font-size: 13px;
       letter-spacing: 4px;
       text-transform: uppercase;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 26px, rgba(0, 0, 0, .08) 26px 27px),
+        var(--paper);
     }
 
     .card-back {
       transform: rotateY(180deg);
-      color: var(--pink);
-      border-color: var(--pink);
-      box-shadow:
-        0 0 18px rgba(255, 46, 196, .4),
-        inset 0 0 18px rgba(255, 46, 196, .12);
-      text-shadow: 0 0 10px rgba(255, 46, 196, .7);
+      font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
       font-style: italic;
     }
 
@@ -464,22 +479,18 @@
       max-width: 360px;
       margin: 26px auto 0;
       padding: 26px 18px 30px;
-      background: rgba(20, 10, 34, .85);
-      border: 2px solid var(--blood);
+      background: rgba(11, 11, 11, .94);
+      border: 2px solid var(--cream);
       box-shadow:
-        0 0 20px rgba(255, 30, 60, .35),
-        inset 0 0 24px rgba(255, 30, 60, .1);
-      backdrop-filter: blur(6px);
-      transform: rotate(-.7deg);
+        8px 8px 0 rgba(179, 0, 27, .85),
+        0 0 30px rgba(0, 0, 0, .8);
     }
 
     .radio-screen {
       padding: 22px 12px;
-      background: rgba(7, 3, 13, .9);
-      border: 2px solid var(--toxic);
-      box-shadow:
-        inset 0 0 20px rgba(182, 255, 0, .45),
-        0 0 16px rgba(182, 255, 0, .35);
+      background: #1a0004;
+      border: 3px solid var(--red);
+      box-shadow: inset 0 0 22px rgba(224, 17, 47, .6);
       animation: radio-flicker 2.4s infinite;
     }
 
@@ -488,8 +499,8 @@
       font-size: 48px;
       font-weight: 900;
       letter-spacing: 5px;
-      color: var(--toxic);
-      text-shadow: 0 0 16px var(--toxic);
+      color: var(--red);
+      text-shadow: 0 0 16px var(--red);
       animation: radio-shake .18s steps(2) infinite;
     }
 
@@ -498,16 +509,11 @@
       width: 130px;
       height: 130px;
       margin: 28px auto 0;
-      border: 3px solid var(--blood);
+      border: 3px solid var(--cream);
       border-radius: 50%;
       background:
-        repeating-conic-gradient(
-          var(--blood) 0 8deg,
-          rgba(7, 3, 13, .9) 8deg 16deg
-        );
-      box-shadow:
-        0 0 18px rgba(255, 30, 60, .6),
-        inset 0 0 18px rgba(255, 30, 60, .2);
+        repeating-conic-gradient(var(--blood) 0 8deg, var(--black) 8deg 16deg);
+      box-shadow: 0 0 18px rgba(179, 0, 27, .6);
       cursor: grab;
       touch-action: none;
       user-select: none;
@@ -520,10 +526,9 @@
     .radio-knob-inner {
       position: absolute;
       inset: 20px;
-      border: 3px solid var(--toxic);
+      border: 3px solid var(--cream);
       border-radius: 50%;
-      background: rgba(7, 3, 13, .9);
-      box-shadow: inset 0 0 14px rgba(182, 255, 0, .4);
+      background: var(--black);
       transition: transform .08s linear;
     }
 
@@ -531,11 +536,10 @@
       position: absolute;
       top: 6px;
       left: 50%;
-      width: 3px;
+      width: 4px;
       height: 24px;
-      margin-left: -1.5px;
-      background: var(--toxic);
-      box-shadow: 0 0 10px var(--toxic);
+      margin-left: -2px;
+      background: var(--yellow);
     }
 
     .radio-scale {
@@ -544,18 +548,18 @@
       letter-spacing: 3px;
       display: flex;
       justify-content: space-between;
-      color: var(--toxic);
-      opacity: .8;
+      color: var(--cream);
+      opacity: .85;
     }
 
     .radio-story {
       max-width: 360px;
       margin: 22px auto 0;
       padding: 20px;
-      color: var(--paper);
-      background: rgba(7, 3, 13, .85);
-      border: 1px dashed var(--blood);
-      box-shadow: 0 0 16px rgba(255, 30, 60, .3);
+      color: var(--black);
+      background: var(--paper);
+      border: 2px solid var(--black);
+      box-shadow: 6px 6px 0 rgba(179, 0, 27, .85);
       font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
       font-style: italic;
       font-size: 16px;
@@ -571,9 +575,9 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--ink);
-      background: var(--toxic);
-      border: 2px solid var(--ink);
+      color: var(--black);
+      background: var(--yellow);
+      border: 2px solid var(--black);
       box-shadow: 4px 4px 0 var(--blood);
     }
 
@@ -597,36 +601,30 @@
       font-family: inherit;
       font-size: 13px;
       line-height: 1.35;
-      color: var(--toxic);
-      background: rgba(7, 3, 13, .85);
-      border: 2px solid var(--toxic);
-      box-shadow:
-        0 0 12px rgba(182, 255, 0, .4),
-        inset 0 0 12px rgba(182, 255, 0, .1);
+      color: var(--cream);
+      background: rgba(11, 11, 11, .94);
+      border: 2px solid var(--cream);
+      box-shadow: 4px 4px 0 rgba(179, 0, 27, .85);
       cursor: pointer;
       transition: transform .15s ease, box-shadow .15s ease;
     }
 
     .game-button.left {
-      color: var(--pink);
-      border-color: var(--pink);
-      box-shadow:
-        0 0 12px rgba(255, 46, 196, .4),
-        inset 0 0 12px rgba(255, 46, 196, .1);
+      border-color: var(--yellow);
     }
 
     .game-button.selected {
-      transform: scale(1.03);
-      color: var(--ink);
-      background: var(--toxic);
-      border-color: var(--ink);
-      box-shadow: 4px 4px 0 var(--blood);
+      transform: scale(1.03) rotate(-1deg);
+      color: var(--black);
+      background: var(--yellow);
+      border-color: var(--black);
+      box-shadow: 4px 4px 0 var(--red);
     }
 
     .game-button.matched {
-      color: var(--ink);
+      color: var(--cream);
       background: var(--blood);
-      border-color: var(--ink);
+      border-color: var(--black);
       box-shadow: none;
       pointer-events: none;
     }
@@ -636,25 +634,23 @@
       width: 100%;
       max-width: 360px;
       margin: 28px auto 0;
+      padding: 24px 0 0;
+      background: rgba(11, 11, 11, .9);
+      border: 2px solid var(--cream);
+      box-shadow: 8px 8px 0 rgba(179, 0, 27, .85);
     }
 
     .vinyl-record {
       position: relative;
-      width: 270px;
-      height: 270px;
+      width: 250px;
+      height: 250px;
       margin: 0 auto;
-      border: 3px solid var(--toxic);
+      border: 3px solid var(--cream);
       border-radius: 50%;
       background:
-        radial-gradient(circle at 35% 30%, rgba(182, 255, 0, .3) 0 8%, transparent 25%),
-        repeating-radial-gradient(
-          circle at center,
-          rgba(7, 3, 13, .95) 0 5px,
-          rgba(122, 43, 255, .35) 5px 6px
-        );
-      box-shadow:
-        0 0 24px rgba(182, 255, 0, .45),
-        0 0 60px rgba(255, 30, 60, .3);
+        radial-gradient(circle at 35% 30%, rgba(237, 228, 207, .2) 0 8%, transparent 25%),
+        repeating-radial-gradient(circle at center, #0b0b0b 0 5px, #1c1c1c 5px 6px);
+      box-shadow: 0 0 22px rgba(179, 0, 27, .6);
       animation: vinyl-spin 7s linear infinite;
       animation-play-state: paused;
     }
@@ -667,31 +663,29 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 94px;
-      height: 94px;
+      width: 90px;
+      height: 90px;
       transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
       justify-content: center;
       background: var(--blood);
-      border: 3px solid var(--ink);
+      border: 3px solid var(--black);
       border-radius: 50%;
-      box-shadow: 0 0 18px rgba(255, 30, 60, .7);
     }
 
     .vinyl-heart {
       width: 34px;
       height: 34px;
-      fill: var(--toxic);
-      stroke: var(--ink);
+      fill: var(--cream);
+      stroke: var(--black);
       stroke-width: 1.5;
       display: block;
-      filter: drop-shadow(0 0 8px var(--toxic));
     }
 
     .vinyl-needle {
       position: absolute;
-      top: 8px;
+      top: 14px;
       right: 8px;
       width: 135px;
       height: 195px;
@@ -704,9 +698,8 @@
       top: 0;
       right: 28px;
       width: 7px;
-      height: 165px;
-      background: var(--toxic);
-      box-shadow: 0 0 14px rgba(182, 255, 0, .8);
+      height: 160px;
+      background: var(--yellow);
       transform-origin: top center;
       transform: rotate(-28deg);
       transition: transform .9s ease;
@@ -722,10 +715,9 @@
       left: -5px;
       width: 16px;
       height: 16px;
-      background: var(--blood);
-      border: 2px solid var(--toxic);
+      background: var(--red);
+      border: 2px solid var(--yellow);
       border-radius: 50%;
-      box-shadow: 0 0 14px var(--blood);
     }
 
     .eq {
@@ -734,14 +726,13 @@
       align-items: flex-end;
       gap: 6px;
       height: 48px;
-      margin-top: 28px;
+      margin: 26px 0 0;
     }
 
     .eq span {
       width: 9px;
       height: 100%;
-      background: linear-gradient(to top, var(--blood), var(--toxic));
-      box-shadow: 0 0 10px rgba(182, 255, 0, .6);
+      background: linear-gradient(to top, var(--blood), var(--yellow));
       transform-origin: bottom;
       transform: scaleY(.15);
       animation: eq .9s ease-in-out infinite;
@@ -760,18 +751,17 @@
     }
 
     .vinyl-text {
-      max-width: 360px;
-      margin: 24px auto 0;
-      padding: 22px 18px;
+      margin: 18px 14px 18px;
+      padding: 20px 16px;
       min-height: 140px;
       font-family: "Century Gothic", "CenturyGothic", "AppleGothic", Arial, sans-serif;
       font-style: italic;
       font-size: 17px;
       line-height: 1.6;
-      color: var(--paper);
-      background: rgba(7, 3, 13, .85);
-      border: 1px dashed var(--toxic);
-      box-shadow: 0 0 16px rgba(182, 255, 0, .3);
+      color: var(--black);
+      background: var(--paper);
+      border: 2px solid var(--black);
+      box-shadow: 4px 4px 0 rgba(179, 0, 27, .85);
     }
 
     .vinyl-line {
@@ -785,32 +775,22 @@
       transform: translateY(0);
     }
 
-    .final-card {
-      position: relative;
-      max-width: 380px;
-      margin: 28px auto 0;
-      padding: 40px 22px 32px;
-      background: rgba(20, 10, 34, .85);
-      border: 2px solid var(--blood);
-      box-shadow:
-        0 0 22px rgba(255, 30, 60, .4),
-        inset 0 0 24px rgba(255, 30, 60, .12);
-      transform: rotate(-1deg);
-    }
-
     .telegram {
       display: inline-block;
       margin-top: 24px;
-      padding: 17px 32px;
+      padding: 15px 26px;
       font-family: inherit;
       font-size: 15px;
+      font-weight: bold;
       letter-spacing: 3px;
       text-transform: uppercase;
       text-decoration: none;
-      color: var(--ink);
-      background: var(--toxic);
-      border: 3px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--blood);
+      color: var(--cream);
+      border: 7px solid transparent;
+      background:
+        linear-gradient(var(--blood), var(--blood)) padding-box,
+        repeating-linear-gradient(-45deg, var(--yellow) 0 10px, var(--black) 10px 20px) border-box;
+      box-shadow: 5px 5px 0 var(--black);
     }
 
     .note {
@@ -818,7 +798,7 @@
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--toxic);
+      color: var(--cream);
       opacity: .8;
     }
 
@@ -896,93 +876,104 @@
   </style>
 </head>
 <body>
-  <div class="warning">
-    <div class="warning-inner">
-      ⚠ 02.05.2026 ⚠ побочка обнаружена ⚠ сердцебиение усилено ⚠ 02.05.2026 ⚠ побочка обнаружена ⚠ сердцебиение усилено ⚠ 02.05.2026 ⚠ побочка обнаружена ⚠ сердцебиение усилено ⚠&nbsp;
+  <div class="bg-tape t1">
+    полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕
+  </div>
+  <div class="bg-tape t2">
+    место происшествия ✕ не заходить ✕ место происшествия ✕ не заходить ✕ место происшествия ✕ не заходить ✕ место происшествия ✕ не заходить ✕ место происшествия ✕ не заходить ✕ место происшествия ✕ не заходить ✕
+  </div>
+  <div class="bg-tape t3">
+    полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕ полиция ✕ не переходить ✕
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-inner">
+      оперативная сводка ✕ дело открыто ✕ улики собраны ✕ свидетели молчат ✕ подозреваемая: диана ✕ статус: расследование продолжается ✕ оперативная сводка ✕ дело открыто ✕ улики собраны ✕ свидетели молчат ✕ подозреваемая: диана ✕ статус: расследование продолжается ✕&nbsp;
     </div>
   </div>
 
   <div class="page">
     <section class="section visible start">
-      <div class="dose-tag">
-        доза № 01 · не смешивать с чувствами
+      <div class="file">
+        <div class="stamp">секретно</div>
+
+        <div class="case-no">
+          дело № 0001 · открыто
+        </div>
+
+        <h1>
+          при&shy;тя&shy;жение
+        </h1>
+
+        <p class="italic">
+          иногда одна песня остаётся с тобой не потому, что она просто понравилась,
+          а потому, что с ней связаны моменты, которые невозможно повторить.
+        </p>
+
+        <button class="next-button" onclick="openPhotos()">
+          открыть дело
+        </button>
       </div>
-
-      <h1>
-        при&shy;тя&shy;жение
-      </h1>
-
-      <p class="italic">
-        иногда одна песня остаётся с тобой не потому, что она просто понравилась,
-        а потому, что с ней связаны моменты, которые невозможно повторить.
-      </p>
-
-      <button class="next-button" onclick="openPhotos()">
-        принять дозу
-      </button>
     </section>
 
     <section id="photos" class="section hidden">
-      <span class="section-number">01 / образцы</span>
+      <span class="section-number">01 / улики</span><br>
       <h2>смотри, что у меня есть</h2>
 
-      <div class="lab-card">
-        <div class="biohazard">☣</div>
+      <div class="file">
+        <div class="stamp">вещдок</div>
 
         <div class="photos">
           <div class="photo-wrap">
             <img class="photo" src="photo1.jpg" alt="">
-            <div class="photo-caption">образец 01</div>
+            <div class="marker">1</div>
+            <div class="photo-caption">улика 01</div>
             <canvas class="scratch"></canvas>
           </div>
 
           <div class="photo-wrap">
             <img class="photo" src="photo2.jpg" alt="">
-            <div class="photo-caption">образец 02</div>
+            <div class="marker">2</div>
+            <div class="photo-caption">улика 02</div>
             <canvas class="scratch"></canvas>
           </div>
 
           <div class="photo-wrap">
             <img class="photo" src="photo3.jpg" alt="">
-            <div class="photo-caption">образец 03</div>
+            <div class="marker">3</div>
+            <div class="photo-caption">улика 03</div>
             <canvas class="scratch"></canvas>
           </div>
         </div>
-
-        <div class="pills">
-          <div class="pill"></div>
-          <div class="pill"></div>
-          <div class="pill"></div>
-        </div>
       </div>
 
-      <button class="next-button alt" onclick="openCards()">
+      <button class="next-button dark" onclick="openCards()">
         дальше
       </button>
     </section>
 
     <section id="cards" class="section hidden">
-      <span class="section-number">02 / симптомы</span>
+      <span class="section-number">02 / показания</span><br>
       <h2>маленькие подсказки</h2>
 
       <div class="cards">
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
-            <div class="card-front">симптом 01</div>
+            <div class="card-front">показание 01</div>
             <div class="card-back">сначала песня не зацепила. потом всё изменилось.</div>
           </div>
         </div>
 
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
-            <div class="card-front">симптом 02</div>
+            <div class="card-front">показание 02</div>
             <div class="card-back">на концерте эта песня стала чем-то личным.</div>
           </div>
         </div>
 
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
-            <div class="card-front">симптом 03</div>
+            <div class="card-front">показание 03</div>
             <div class="card-back">иногда стоит просто довериться моменту.</div>
           </div>
         </div>
@@ -994,7 +985,7 @@
     </section>
 
     <section id="radio" class="section hidden">
-      <span class="section-number">03 / частота</span>
+      <span class="section-number">03 / прослушка</span><br>
       <h2>настрой частоту</h2>
 
       <div class="radio-body">
@@ -1032,16 +1023,16 @@
         </div>
       </div>
 
-      <button class="next-button hidden" id="radioNextButton" onclick="openGame()">
+      <button class="next-button dark hidden" id="radioNextButton" onclick="openGame()">
         дальше
       </button>
     </section>
 
     <section id="game" class="section hidden">
-      <span class="section-number">04 / побочки</span>
+      <span class="section-number">04 / допрос</span><br>
       <h2>собери строки</h2>
 
-      <p>
+      <p style="padding: 10px 14px; background: rgba(11, 11, 11, .92); border: 1px solid var(--red);">
         нажми на начало фразы, затем на её продолжение.
       </p>
 
@@ -1109,7 +1100,7 @@
     </section>
 
     <section id="vinyl" class="section hidden">
-      <span class="section-number">05 / сердцебиение</span>
+      <span class="section-number">05 / главный вещдок</span><br>
       <h2>поставь иглу</h2>
 
       <div class="vinyl-stage" id="vinylStage">
@@ -1134,21 +1125,17 @@
         <div class="vinyl-text" id="vinylText"></div>
       </div>
 
-      <button class="next-button hidden" id="vinylNextButton" onclick="openFinal()">
+      <button class="next-button dark hidden" id="vinylNextButton" onclick="openFinal()">
         открыть подарок
       </button>
     </section>
 
     <section id="final" class="section hidden">
-      <span class="section-number">06 / результат</span>
+      <span class="section-number">06 / дело закрыто</span><br>
       <h2>для тебя</h2>
 
-      <div class="final-card">
-        <div class="pills">
-          <div class="pill"></div>
-          <div class="pill"></div>
-          <div class="pill"></div>
-        </div>
+      <div class="file">
+        <div class="stamp">вскрыть</div>
 
         <p class="italic">
           кое-что уже ждёт тебя в telegram.
@@ -1337,10 +1324,10 @@
       const h = canvas.height;
 
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#07030d";
+      ctx.fillStyle = "#0b0b0b";
       ctx.fillRect(0, 0, w, h);
 
-      const colors = ["#b6ff00", "#ff1e3c", "#7a2bff", "#ff2ec4", "#e8e6e0"];
+      const colors = ["#b3001b", "#e0112f", "#ffd400", "#2a2a2a", "#ede4cf"];
 
       for (let i = 0; i < (w * h) / 12; i++) {
         ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
@@ -1349,15 +1336,15 @@
       }
 
       for (let i = 0; i < 22; i++) {
-        ctx.fillStyle = colors[Math.floor(Math.random() * 4)];
+        ctx.fillStyle = Math.random() < .5 ? "#b3001b" : "#ffd400";
         ctx.globalAlpha = .2 + Math.random() * .4;
         ctx.fillRect(0, Math.random() * h, w, 2 + Math.random() * 9);
       }
 
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "rgba(7, 3, 13, .8)";
+      ctx.fillStyle = "rgba(11, 11, 11, .85)";
       ctx.fillRect(w / 2 - 82, h / 2 - 20, 164, 40);
-      ctx.fillStyle = "#b6ff00";
+      ctx.fillStyle = "#ffd400";
       ctx.font = "bold 17px 'Courier New', monospace";
       ctx.textAlign = "center";
       ctx.fillText("сотри помехи", w / 2, h / 2 + 6);
